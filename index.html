@@ -1361,37 +1361,16 @@
     }
     .leader-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .leader-portrait {
-      aspect-ratio: 4 / 3;
-      background:
-        radial-gradient(circle at 75% 25%, rgba(168, 125, 42, 0.22), transparent 55%),
-        linear-gradient(145deg, #24201C 0%, #161413 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #fff;
       border-bottom: 2px solid var(--accent);
     }
-    .leader-portrait::before {
-      content: "";
-      position: absolute;
-      inset: 16px;
-      border: 1px solid rgba(223, 192, 128, 0.22);
-      border-radius: 6px;
-    }
-    .leader-initials {
-      font-family: var(--font-serif);
-      font-size: 46px;
-      color: #DFC080;
-      letter-spacing: 0.08em;
-      line-height: 1;
-    }
-    .leader-placeholder {
-      margin-top: 8px;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.56);
+    .leader-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
     }
     .leader-info { padding: 18px 20px; }
     .leader-info h3 { font-family: var(--font-sans); font-size: 16.5px; font-weight: 700; margin-bottom: 3px; }
@@ -1640,7 +1619,7 @@
       .about-photo-wrap::before { display: none; }
       .about-photo { max-height: 420px; aspect-ratio: 16 / 11; }
       .quotes-grid,
-      .leaders-grid { grid-template-columns: 1fr; }
+      .leaders-grid { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
       .hero__trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -2617,8 +2596,7 @@
         <div class="leaders-grid reveal">
           <article class="leader-card">
             <div class="leader-portrait">
-              <span class="leader-initials">AG</span>
-              <span class="leader-placeholder">Official Portrait Slot</span>
+              <img src="assets/team/adeel-amin-gondal.webp" alt="Adeel Amin Gondal, Founder &amp; Chairman" width="463" height="579" loading="lazy" decoding="async" />
             </div>
             <div class="leader-info">
               <h3>Adeel Amin Gondal</h3>
@@ -2627,8 +2605,7 @@
           </article>
           <article class="leader-card">
             <div class="leader-portrait">
-              <span class="leader-initials">AS</span>
-              <span class="leader-placeholder">Official Portrait Slot</span>
+              <img src="assets/team/abdul-basit-shakir.webp" alt="Abdul Basit Shakir, Managing Director" width="516" height="645" loading="lazy" decoding="async" />
             </div>
             <div class="leader-info">
               <h3>Abdul Basit Shakir</h3>
@@ -2637,8 +2614,7 @@
           </article>
           <article class="leader-card">
             <div class="leader-portrait">
-              <span class="leader-initials">MS</span>
-              <span class="leader-placeholder">Official Portrait Slot</span>
+              <img src="assets/team/malik-muzammil-saeed.webp" alt="Malik Muzammil Saeed, Finance Director" width="514" height="645" loading="lazy" decoding="async" />
             </div>
             <div class="leader-info">
               <h3>Malik Muzammil Saeed</h3>
