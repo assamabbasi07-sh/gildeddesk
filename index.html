@@ -248,12 +248,12 @@
     .btn-full { width: 100%; }
 
     /* Reveal Animation */
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
-    .reveal.is-visible {
+    .js .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -1662,9 +1662,106 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal { opacity: 1; transform: none; }
+      .js .reveal { opacity: 1; transform: none; }
     }
+
+    /* ==========================================================================
+       MUSTARD & MOTION LAYER
+       ========================================================================== */
+    :root {
+      --mustard: #E3A917;
+      --mustard-bright: #F2C14E;
+      --mustard-wash: #FFF6DC;
+      --accent: #A87708;
+      --accent-hover: #805A05;
+      --accent-soft: rgba(227, 169, 23, 0.16);
+      --bg-sand: #FCF3D9;
+      --bg-champagne: #FDEFC6;
+    }
+    .btn-gold { position: relative; overflow: hidden; isolation: isolate; background-color: var(--mustard); border-color: var(--mustard); color: #161413; }
+    .btn-gold:hover { background-color: var(--mustard-bright); border-color: var(--mustard-bright); box-shadow: 0 12px 28px -10px rgba(227, 169, 23, 0.75); }
+    .btn-gold::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; z-index: -1;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform: translateX(-150%) skewX(-18deg);
+    }
+    .btn-gold:hover::after { transform: translateX(350%) skewX(-18deg); transition: transform 0.7s var(--ease); }
+    .btn svg { transition: transform 0.25s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+
+    .scroll-progress {
+      position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 300; pointer-events: none;
+      background: linear-gradient(90deg, var(--mustard), var(--mustard-bright));
+      transform: scaleX(0); transform-origin: left;
+    }
+
+    .hero h1 .hl {
+      color: var(--mustard-bright);
+      background: linear-gradient(var(--mustard), var(--mustard)) left bottom / 100% 3px no-repeat;
+    }
+    .hero__scrim::after {
+      content: ""; position: absolute; width: 55vmax; height: 55vmax; right: -18vmax; top: -22vmax; border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 193, 78, 0.38), transparent 65%);
+    }
+
+    .marquee { display: flex; align-items: center; background: var(--mustard); color: #161413; overflow: hidden; }
+    .marquee__viewport { flex: 1; overflow: hidden; }
+    .marquee__track { display: flex; width: max-content; }
+    .marquee__list { display: flex; list-style: none; margin: 0; padding: 0; }
+    .marquee__list li { display: flex; align-items: center; gap: 28px; padding: 14px 0 14px 28px; white-space: nowrap; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .marquee__list li::after { content: "\25C6"; font-size: 8px; }
+    .marquee__toggle { flex-shrink: 0; width: 44px; height: 44px; margin-inline: 4px; border-radius: 50%; display: none; align-items: center; justify-content: center; color: #161413; font-size: 13px; font-weight: 800; }
+    .marquee__toggle:focus-visible { outline: 2px solid #161413; outline-offset: -4px; }
+
+    .section--sand { background: radial-gradient(circle at 92% 8%, rgba(227,169,23,0.20), transparent 38%), var(--bg-sand); }
+
+    .pillar-card, .leader-card, .quote-card, .amenity-tile, .sister-card {
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .pillar-card:hover, .leader-card:hover, .quote-card:hover, .amenity-tile:hover, .sister-card:hover {
+      transform: translateY(-6px); border-color: var(--mustard);
+      box-shadow: 0 20px 36px -18px rgba(168, 119, 8, 0.50);
+    }
+    .quote-card { border-top: 4px solid var(--mustard); }
+    .leader-portrait img { transition: transform 0.6s var(--ease); }
+    .leader-portrait { overflow: hidden; }
+    .leader-card:hover .leader-portrait img { transform: scale(1.04); }
+    .stat strong { color: var(--accent-hover); }
+
+    .cta-band { background: linear-gradient(120deg, var(--mustard-bright), var(--mustard) 55%, #D49708); color: #161413; border-top: 0; }
+    .cta-band h2, .cta-band p, .cta-band .eyebrow--light { color: #161413; }
+    .cta-band .eyebrow--light::before { background-color: #161413; }
+    .cta-band .btn-gold { background: #161413; border-color: #161413; color: #FFFFFF; }
+    .cta-band .btn-outline-light { color: #161413; border-color: #161413; background: rgba(255,255,255,0.25); }
+    .cta-band .btn-outline-light:hover { background: #FFFFFF; }
+    .cta-band :focus-visible { outline: 3px solid #161413; outline-offset: 3px; }
+
+    @keyframes riseIn { from { opacity: 0; transform: translateY(28px) scale(0.97); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__copy > * { animation: riseIn 0.8s var(--ease) backwards; }
+      .hero__copy > :nth-child(2) { animation-delay: 0.10s; }
+      .hero__copy > :nth-child(3) { animation-delay: 0.22s; }
+      .hero__copy > :nth-child(4) { animation-delay: 0.34s; }
+      .hero h1 .hl { animation: underline 0.9s 0.8s var(--ease) backwards; }
+      .hero__scrim::after { animation: glow 9s ease-in-out infinite alternate; }
+      .marquee__track { animation: marquee 32s linear infinite; }
+      .marquee__toggle { display: inline-flex; }
+      .marquee.is-paused .marquee__track, .marquee__viewport:hover .marquee__track { animation-play-state: paused; }
+      body.motion-paused .hero__scrim::after { animation-play-state: paused; }
+      .pop-wait { opacity: 0; }
+      .pop-in { animation: riseIn 0.7s var(--ease) backwards; animation-delay: var(--delay, 0ms); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee__list { flex-wrap: wrap; justify-content: center; }
+      .marquee__list li { padding-block: 8px; }
+      .marquee__track { width: 100%; }
+      .marquee__list[aria-hidden="true"] { display: none; }
+    }
+    @keyframes underline { from { background-size: 0% 3px; } }
+    @keyframes glow { to { transform: translate(-8vmax, 6vmax) scale(1.15); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
   </style>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -1820,7 +1917,7 @@
       <div class="container hero__content">
         <div class="hero__copy">
           <div class="eyebrow eyebrow--light">DHA Raya Phase 6 &bull; Lahore</div>
-          <h1>Boutique workspaces crafted for focus, ambition, and effortless workdays.</h1>
+          <h1>Boutique workspaces crafted for <span class="hl">focus, ambition,</span> and effortless workdays.</h1>
           <p class="hero__lead">
             Flexible hot desks, dedicated setups, private team suites, and client-ready boardrooms in Sector M, DHA Raya — designed with hospitality-grade comfort and calm focus.
           </p>
@@ -1856,6 +1953,16 @@
         </div>
       </div>
     </section>
+
+    <div class="marquee">
+      <div class="marquee__viewport">
+        <div class="marquee__track">
+          <ul class="marquee__list" aria-label="What we offer"><li>Hot Desks</li><li>Dedicated Desks</li><li>Private Team Suites</li><li>Meeting Rooms</li><li>Day Passes</li><li>DHA Raya, Lahore</li></ul>
+          <ul class="marquee__list" aria-hidden="true"><li>Hot Desks</li><li>Dedicated Desks</li><li>Private Team Suites</li><li>Meeting Rooms</li><li>Day Passes</li><li>DHA Raya, Lahore</li></ul>
+        </div>
+      </div>
+      <button type="button" class="marquee__toggle" aria-pressed="false" aria-label="Pause moving banner">&#10074;&#10074;</button>
+    </div>
 
     <!-- ================= ASYMMETRIC WORKSPACE HUB (KICKSTART-INSPIRED) ================= -->
     <section class="hub-section" id="plans">
@@ -3030,6 +3137,52 @@
           toggleModal(lightboxModal, false);
         }
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const bar = document.createElement('div');
+      bar.className = 'scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+      let queued = false;
+      const paint = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+        queued = false;
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+      paint();
+
+      const marquee = document.querySelector('.marquee');
+      const toggle = marquee.querySelector('.marquee__toggle');
+      toggle.addEventListener('click', () => {
+        const paused = marquee.classList.toggle('is-paused');
+        document.body.classList.toggle('motion-paused', paused);
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? '\u25B6' : '\u275A\u275A';
+      });
+
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
+          const el = entry.target;
+          el.style.setProperty('--delay', `${i * 90}ms`);
+          el.classList.replace('pop-wait', 'pop-in');
+          el.addEventListener('animationend', function done(ev) {
+            if (ev.target !== el) return;
+            el.classList.remove('pop-in');
+            el.removeEventListener('animationend', done);
+          });
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.pillar-card, .leader-card, .quote-card, .amenity-tile, .sister-card, .plan-card, .gallery-tile, .stat')
+        .forEach((el) => {
+          if (el.closest('dialog, [role="dialog"]')) return;
+          el.classList.add('pop-wait');
+          io.observe(el);
+        });
     })();
   </script>
 </body>
