@@ -1770,46 +1770,24 @@
       a *, button * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE8klEQVR4AbxWW0yURxT+ZrlYWGBBKqhUKmAgBKhaYlpjoj7YW/rQl5KK9LWt1qRJSR9qNXJvha0VpBEbQWsUTFtNW7APjYLVkjQoJmi7sbYUKyKtLiggLLdl/34zy4LLXtjdpPw55/9nzpxz5psz558zOgT4aJqWQu4hf01eFqAbBAyAE1bnbctN2LljRw7bR8gBUUAAuOLNTY2Nr5w/dw6nT3+Ds01Nr1K2KRAEAQGYnJz8tKysFBueMSCIHkpLS0DZ/gUBwJXmNDTUZ68wPMDxgkxsfSEet7q6IGUcex1+PsTvn8Xo6Ognp47uR+X7aRgdn0LTz2blwFheDjmmOn68/ALAFW4/crg6Zd87SxGlD8apH//FkMUGymE2m3G4pmYV29v9mN/3v4CO9f39/UUrbD8g5alwWK021Db2zs6laThYVQmpQ90nZge8t/yJQH7jiaK4LeuilcfvLppx/+GEagshoLFlsVhQVXkgjs0PyD6RTwC4osW9vb0fpkeb8E/fuHJ85qf76jv3VVdbC+rukjZzx9z1fQJAw4KGL/aEZyRH4MatYVjGrLj6+xDFsyQEo8BtsFqt+Li0NJwje8nz0rwAuJIEk8n0bvriTlzvfITQUB1aOwZhs3nyranDiTY7pa0nLYd8XgBULK/7vCB449oYHGu6i3XpUbjU8ZBiVxJCQCYDJ0ZpSXEwNfaRvZJXAHSUdbmtLS8p8jbu3BvD4LAVi0KD0NLuHoCcSeOLdmhpbgZt32Q7iyKP5BUArYy7d3+E9VkGnG01Y01qFDN/nGzPfo67kBCMwrRU2rJZQfZIHgEQ+QYWnJf+/vM3pD2tx5UbQ0haHobOHotHZ44BIQR3QsP1a9dkoXpZ+nKMzf16BMBsriouKsSmZ2OYcBraCSAlIQxdd0fn+nDfl3vBkaLCAh5a1io23ZJbAJqm5dSfPJHd3d2N5zMNMKlfz8YTMAx/9fgGQAhGgb+l9FFffzKbPt0WKhcAVAxiUakwVlSoM349S+4V0xASloQyAXV4Y0s86oszvHL+tkSn1U4XKqP07TTAjgsAyt6uOXRopSwuCU+GIjE+TO1/MsMPCCyLXQRvT2qiHqmJ8hwChLBHQfpioVoJ4C2yEzkBIEJZcAqrD3LLGL5V045k2ONiQpXh1ZtDyNtr8sgdNx9BJ5Tq7Iu+PBUqJwC0yK888FmcLCoaO9ER9kkHR6zQhwVhaspGqX8kBKNAE+nTXaGaAcDVq4JztK6O6naK0gepRv/gBCIUAGAtzwJvObAmLRI2iV5ZOr/cFaoZAFQtKCspCefvp5JPCAFDRDDGJqaYcJnIfXEpgoIFYqJC8FxGtEeOiQxBdloUbeyJ+trGJTO5IH3PLVQKAFevCo684arDHPYnkhGwjE2pjo4bO8YrWJtpAPPxH3dGlI3ry7VQKQBULC8pLpLFg6uHQgw+Bn0Ies3jkEn3y68DMHWNqLbs+8rfX7LfGYVgZnJruFinQqWjYDWLRt6FlhZOTg1O7CAD730Dw/YIyCR0RMMx7u9Xeud8jxeq1TICu+S9XjoTQsysXvab2/vx7fTN5/zlB2hq7ZPigFmIWf/GinLpZ48EYImNjZUdFz5zwQxHCB9vuygGIEhKTpFWyyWAomNfHq++Z+67uJBcYTR+RQS5OiHEbSHEe+TNC8xbOV+3jACB/H80n+f/AAAA//8EQfk+AAAABklEQVQDAPU49l+UkDONAAAAAElFTkSuQmCC") 16 2, pointer; }
       input:not([type="checkbox"]):not([type="date"]):not([type="submit"]), textarea { cursor: text; }
     }
-    .hero-portal { display: none; }
+    .hero-portal { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .hero-portal__window, .hero-portal__window img, .hero-portal__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-portal__window { clip-path: polygon(0 0, 0 0, 0 0); }
+    .hero-portal__window img { object-fit: cover; }
+    .hero-portal__window::after { content: ""; position: absolute; inset: 0; opacity: var(--shade, 0); }
+    .hero-portal__frame { overflow: visible; }
+    .hero-portal__frame polygon { fill: none; stroke-linejoin: round; }
+    .hero-portal__copy { position: absolute; left: 24px; right: 24px; bottom: 14%; text-align: center; opacity: 0; visibility: hidden; }
+    .hero-portal__copy h2 { color: #FFFFFF; font-size: clamp(30px, 5vw, 60px); margin-bottom: 20px; }
+    .hero-portal.is-open .hero-portal__copy { visibility: visible; pointer-events: auto; }
+    .hero-portal__slot { width: 100%; height: 240px; margin-top: 32px; }
     @media (min-width: 1024px) {
-      .hero-portal { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-      .hero-portal__window, .hero-portal__window img, .hero-portal__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .hero-portal__window { background: radial-gradient(circle at 75% 45%, #6b5320, #241d12 70%); clip-path: polygon(80% 22%, 93% 68%, 67% 68%); }
-      .hero-portal__window img { object-fit: cover; }
-      .hero-portal__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,20,19,0.82), rgba(22,20,19,0) 60%); }
-      .hero-portal__frame { overflow: visible; }
-      .hero-portal__frame polygon { fill: none; stroke: var(--mustard-bright); stroke-width: 3; stroke-linejoin: round; }
-      .hero-portal__copy { position: absolute; left: 24px; right: 24px; bottom: 12%; text-align: center; opacity: 0; visibility: hidden; }
-      .hero-portal__copy h2 { color: #FFFFFF; font-size: clamp(34px, 5vw, 60px); margin-bottom: 20px; }
-      .hero-portal.is-open .hero-portal__copy { visibility: visible; pointer-events: auto; }
-      .hero-portal__hint { display: none; }
-
-      .hero-pin.is-live { height: 240vh; background: var(--bg-dark); }
-      .hero-pin.is-live .hero { position: sticky; top: var(--pin-top, 113px); height: var(--hero-h, calc(100vh - 113px)); min-height: 0; }
-      .hero-pin.is-live .hero-portal__hint { display: block; position: absolute; margin: 0; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mustard-bright); }
-      .hero-pin.is-live ~ .portal { display: none; }
+      .hero-portal__slot { position: absolute; right: 40px; top: 50%; width: min(380px, calc(100% - 750px + 40px)); height: 330px; margin: 0; transform: translateY(-50%); }
     }
-    /* ==========================================================================
-       PORTAL ZOOM
-       ========================================================================== */
-    .portal { background: #161413; color: #FFFFFF; }
-    .portal__stage { position: relative; height: 80vh; min-height: 480px; overflow: hidden; }
-    .portal__window, .portal__window img, .portal__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .portal__window { background: radial-gradient(circle at 50% 40%, #6b5320, #241d12 70%); }
-    .portal__window img { object-fit: cover; }
-    .portal__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,20,19,0.82), rgba(22,20,19,0.1) 55%); }
-    .portal__frame, .portal__hint { display: none; }
-    .portal__copy { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 12%; text-align: center; }
-    .portal__copy h2 { color: #FFFFFF; font-size: clamp(30px, 5vw, 60px); margin-bottom: 20px; }
-    .portal.is-live { height: 260vh; }
-    .portal.is-live .portal__stage { position: sticky; top: var(--portal-top, 76px); height: calc(100vh - var(--portal-top, 76px)); }
-    .portal.is-live .portal__window { clip-path: polygon(50% 24%, 70% 70%, 30% 70%); }
-    .portal.is-live .portal__frame { display: block; pointer-events: none; overflow: visible; }
-    .portal__frame polygon { fill: none; stroke: #F2C14E; stroke-width: 3; }
-    .portal.is-live .portal__hint { display: block; position: absolute; left: 0; right: 0; bottom: 12%; margin: 0; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #F2C14E; }
-    .portal__hint span { display: block; margin-top: 8px; font-size: 18px; }
-    .portal.is-live .portal__copy { opacity: 0; visibility: hidden; }
-    .portal.is-live.is-open .portal__copy { visibility: visible; }
+    .hero-pin .hero { overflow: hidden; }
+    .hero-pin.is-live { background: var(--bg-canvas); }
+    .hero-pin.is-live .hero { position: sticky; }
+
 
     /* ==========================================================================
        LOGO THEME: gold and cream in place of black (values taken from the logo)
@@ -1839,13 +1817,9 @@
     .hero__trust svg { color: var(--logo-deep); }
 
     .site-footer p, .site-footer .footer-bottom, .site-footer .footer-bottom a { color: var(--ink-footer); }
-    .portal { background: var(--bg-dark); }
-    .portal__window, .hero-portal__window { background: linear-gradient(160deg, #C29A45, #A87D2A 55%, #8C661F); }
-    .portal__window img, .hero-portal__window img { mix-blend-mode: luminosity; opacity: 0.45; }
-    .portal__window::after, .hero-portal__window::after { background: linear-gradient(to top, rgba(90,62,12,0.90), rgba(90,62,12,0) 60%); }
-    .portal__frame polygon, .hero-portal__frame polygon { stroke: var(--logo-gold); stroke-width: 4; }
-    .hero-pin.is-live { background: var(--bg-canvas); }
-    .hero-pin.is-live .hero-portal__hint { color: var(--logo-deep); }
+    .hero-portal__window { background: linear-gradient(160deg, #C29A45, #A87D2A 55%, #8C661F); }
+    .hero-portal__window::after { background: linear-gradient(to top, rgba(90,62,12,0.90), rgba(90,62,12,0) 60%); }
+    .hero-portal__frame polygon { stroke: var(--logo-gold); stroke-width: 4; }
   </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -2016,6 +1990,7 @@
             <a href="#plans" class="btn btn-outline-light">Explore Plans &amp; Pricing</a>
           </div>
         </div>
+        <div class="hero-portal__slot" aria-hidden="true"></div>
       </div>
 
       <!-- Hero Trust Strip -->
@@ -2044,7 +2019,6 @@
           <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1920" alt="Bright open coworking floor" decoding="async" onerror="this.style.opacity='0'" />
         </div>
         <svg class="hero-portal__frame" aria-hidden="true"><polygon /></svg>
-        <p class="hero-portal__hint" aria-hidden="true">Scroll to step inside &#8595;</p>
         <div class="hero-portal__copy">
           <h2>Step inside Glided Desk.</h2>
           <a href="#plans" class="btn btn-gold">Explore plans</a>
@@ -2062,20 +2036,6 @@
       </div>
       <button type="button" class="marquee__toggle" aria-pressed="false" aria-label="Pause moving banner">&#10074;&#10074;</button>
     </div>
-
-    <section class="portal" aria-labelledby="portalTitle">
-      <div class="portal__stage">
-        <p class="portal__hint">Scroll to step inside<span aria-hidden="true">&#8595;</span></p>
-        <div class="portal__window">
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1920" alt="Bright open coworking floor" loading="lazy" decoding="async" onerror="this.style.opacity='0'" />
-        </div>
-        <svg class="portal__frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,24 70,70 30,70" vector-effect="non-scaling-stroke" /></svg>
-        <div class="portal__copy">
-          <h2 id="portalTitle">Step inside Glided Desk.</h2>
-          <a href="#plans" class="btn btn-gold">Explore plans</a>
-        </div>
-      </div>
-    </section>
 
     <!-- ================= ASYMMETRIC WORKSPACE HUB (KICKSTART-INSPIRED) ================= -->
     <section class="hub-section" id="plans">
@@ -3319,86 +3279,34 @@
   </script>
   <script>
     (() => {
-      const portal = document.querySelector('.portal');
-      const win = portal.querySelector('.portal__window');
-      const img = win.querySelector('img');
-      const frame = portal.querySelector('.portal__frame polygon');
-      const hint = portal.querySelector('.portal__hint');
-      const copy = portal.querySelector('.portal__copy');
-      const header = document.querySelector('.site-header');
-      const still = matchMedia('(prefers-reduced-motion: reduce)');
-      // triangle corners as x,y percentages: closed, then large enough to cover the screen
-      const from = [50, 24, 70, 70, 30, 70];
-      const to = [50, -120, 250, 130, -150, 130];
-      let queued = false;
-
-      const paint = () => {
-        queued = false;
-        if (still.matches) return;
-        const top = header.offsetHeight;
-        portal.style.setProperty('--portal-top', `${top}px`);
-        const travel = portal.offsetHeight - (innerHeight - top);
-        const p = Math.min(Math.max((top - portal.getBoundingClientRect().top) / travel, 0), 1);
-        const zoom = Math.min(p / 0.75, 1);
-        const e = zoom * zoom * zoom;
-        const c = from.map((v, i) => (v + (to[i] - v) * e).toFixed(2));
-        win.style.clipPath = `polygon(${c[0]}% ${c[1]}%, ${c[2]}% ${c[3]}%, ${c[4]}% ${c[5]}%)`;
-        frame.setAttribute('points', `${c[0]},${c[1]} ${c[2]},${c[3]} ${c[4]},${c[5]}`);
-        img.style.transform = `scale(${1.35 - 0.35 * zoom})`;
-        hint.style.opacity = Math.max(1 - p * 6, 0);
-        const shown = Math.min(Math.max((p - 0.68) / 0.14, 0), 1);
-        copy.style.opacity = shown;
-        portal.classList.toggle('is-open', shown > 0);
-      };
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-
-      const setMode = () => {
-        portal.classList.toggle('is-live', !still.matches);
-        if (still.matches) [win, img, copy].forEach((el) => el.removeAttribute('style'));
-        else paint();
-      };
-      still.addEventListener('change', setMode);
-      addEventListener('scroll', queue, { passive: true });
-      addEventListener('resize', queue);
-      setMode();
-    })();
-  </script>
-  <script>
-    (() => {
       const pin = document.querySelector('.hero-pin');
       const hero = pin.querySelector('.hero');
       const layer = hero.querySelector('.hero-portal');
       const win = layer.querySelector('.hero-portal__window');
       const img = win.querySelector('img');
       const frame = layer.querySelector('polygon');
-      const hint = layer.querySelector('.hero-portal__hint');
       const copy = layer.querySelector('.hero-portal__copy');
-      const text = hero.querySelector('.hero__copy');
+      const slot = hero.querySelector('.hero-portal__slot');
       const behind = [hero.querySelector('.hero__content'), hero.querySelector('.hero__trust')];
       const header = document.querySelector('.site-header');
-      const wide = matchMedia('(min-width: 1024px) and (min-height: 640px)');
       const still = matchMedia('(prefers-reduced-motion: reduce)');
       let queued = false;
 
       const paint = () => {
         queued = false;
-        if (!matchMedia('(min-width: 1024px)').matches) return;
-        const live = wide.matches && !still.matches;
+        const live = !still.matches;
         pin.classList.toggle('is-live', live);
-        pin.style.setProperty('--pin-top', `${header.offsetHeight}px`);
-        // fill exactly what is visible under the header, with or without the top utility bar
-        pin.style.setProperty('--hero-h', `${innerHeight - header.getBoundingClientRect().bottom}px`);
-        const W = hero.clientWidth, H = hero.clientHeight;
-        let p = 0;
-        if (live) {
-          const travel = pin.offsetHeight - H;
-          p = Math.min(Math.max((header.offsetHeight - pin.getBoundingClientRect().top) / travel, 0), 1);
-        }
-        // closed triangle sits in the free space to the right of the headline
-        const left = text.offsetLeft + text.offsetParent.offsetLeft + text.offsetWidth + 24;
-        const side = Math.min(380, W - left - 40);
-        const cx = left + (W - left - 40) / 2;
-        const base = H * 0.5 + side * 0.43;
+        const W = hero.clientWidth, H = hero.offsetHeight;
+        // a hero taller than the screen scrolls through first, then holds at its bottom edge
+        const stick = Math.min(header.offsetHeight, innerHeight - H);
+        hero.style.top = live ? `${stick}px` : '';
+        pin.style.height = live ? `${H + innerHeight * 1.4}px` : '';
+        const p = live ? Math.min(Math.max((stick - pin.getBoundingClientRect().top) / (innerHeight * 1.4), 0), 1) : 0;
+
+        const h = hero.getBoundingClientRect(), r = slot.getBoundingClientRect();
+        const side = Math.min(r.width, r.height / 0.87);
+        const cx = r.left - h.left + r.width / 2;
+        const base = r.top - h.top + (r.height + side * 0.87) / 2;
         const from = [cx, base - side * 0.87, cx + side / 2, base, cx - side / 2, base];
         const to = [W * 0.5, -1.5 * H, W * 2.5, 1.3 * H, -1.5 * W, 1.3 * H];
         const zoom = Math.min(p / 0.75, 1);
@@ -3406,20 +3314,20 @@
         const c = from.map((v, i) => (v + (to[i] - v) * e).toFixed(1));
         win.style.clipPath = `polygon(${c[0]}px ${c[1]}px, ${c[2]}px ${c[3]}px, ${c[4]}px ${c[5]}px)`;
         frame.setAttribute('points', `${c[0]},${c[1]} ${c[2]},${c[3]} ${c[4]},${c[5]}`);
-        img.style.transform = `scale(${1.35 - 0.35 * zoom})`;
-        hint.style.left = `${cx}px`;
-        hint.style.top = `${base + 16}px`;
-        hint.style.opacity = Math.max(1 - p * 6, 0);
+        img.style.transform = `scale(${1.25 - 0.25 * zoom})`;
+        img.style.transformOrigin = `${cx}px ${base - side * 0.3}px`;
+        // darken the photo only as it opens, so it stays clear inside the small triangle
+        layer.style.setProperty('--shade', zoom.toFixed(3));
         const shown = Math.min(Math.max((p - 0.68) / 0.14, 0), 1);
         copy.style.opacity = shown;
         layer.classList.toggle('is-open', shown > 0);
-        // once covered, the hero text underneath leaves the tab order
         behind.forEach((el) => { el.style.visibility = zoom === 1 ? 'hidden' : ''; });
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
       still.addEventListener('change', paint);
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', queue);
+      addEventListener('load', queue);
       document.fonts.ready.then(queue);
       paint();
     })();
