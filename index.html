@@ -9,7 +9,7 @@
   <meta property="og:description" content="Hospitality-driven coworking spaces, dedicated desks, private team suites, and client-ready meeting rooms in Sector M, DHA Raya, Lahore." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glideddesk.com/" />
-  <meta name="theme-color" content="#161413" />
+  <meta name="theme-color" content="#8C661F" />
 
   <!-- Google Fonts: Marcellus (editorial display serif) + Plus Jakarta Sans (crisp UI & tabular pricing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1810,6 +1810,42 @@
     .portal__hint span { display: block; margin-top: 8px; font-size: 18px; }
     .portal.is-live .portal__copy { opacity: 0; visibility: hidden; }
     .portal.is-live.is-open .portal__copy { visibility: visible; }
+
+    /* ==========================================================================
+       LOGO THEME: gold and cream in place of black (values taken from the logo)
+       ========================================================================== */
+    :root { --logo-gold: #A87D2A; --logo-deep: #8C661F; --bg-dark: #6B4A10; --bg-footer: #5A3E0C; --ink-footer: #F3E7C9; }
+    .utility-bar { background-color: var(--logo-deep); color: #FFFFFF; }
+    .utility-bar a, .utility-bar span, .utility-bar svg { color: #FFFFFF; }
+    .btn-primary, .filter-pill.active, .badge--dark { background-color: var(--logo-deep); border-color: var(--logo-deep); color: #FFFFFF; }
+    .btn-primary:hover { background-color: var(--bg-dark); border-color: var(--bg-dark); }
+    .img-fallback { background: linear-gradient(135deg, #A87D2A 0%, #6B4A10 100%); }
+    .carousel__caption, .gallery-tile__overlay { background: linear-gradient(180deg, transparent 30%, rgba(90, 62, 12, 0.90)); }
+    .carousel__counter, .lightbox-close, .about-badge { background-color: rgba(90, 62, 12, 0.92); }
+    .cta-band .btn-gold { background: var(--bg-dark); border-color: var(--bg-dark); }
+
+    .hero { background-color: var(--bg-canvas); color: var(--ink-primary); }
+    .hero__scrim { background: linear-gradient(95deg, rgba(250,248,245,0.97) 0%, rgba(250,248,245,0.90) 48%, rgba(253,239,198,0.55) 100%); }
+    .hero h1 { color: var(--ink-primary); }
+    .hero h1 .hl { color: var(--logo-deep); }
+    .hero__lead { color: var(--ink-body); }
+    .hero .eyebrow--light { color: var(--logo-deep); }
+    .hero .eyebrow--light::before { background-color: var(--logo-deep); }
+    .hero .btn-outline-light { color: var(--logo-deep); border-color: var(--logo-gold); background: rgba(255,255,255,0.7); }
+    .hero .btn-outline-light:hover { background: #FFFFFF; border-color: var(--logo-deep); }
+    .hero__trust { background-color: rgba(255,255,255,0.82); color: var(--ink-primary); border-top-color: var(--border-strong); }
+    .hero__trust .trust-pill strong { color: var(--ink-primary); }
+    .hero__trust .trust-pill div span { color: var(--ink-body); }
+    .hero__trust svg { color: var(--logo-deep); }
+
+    .site-footer p, .site-footer .footer-bottom, .site-footer .footer-bottom a { color: var(--ink-footer); }
+    .portal { background: var(--bg-dark); }
+    .portal__window, .hero-portal__window { background: linear-gradient(160deg, #C29A45, #A87D2A 55%, #8C661F); }
+    .portal__window img, .hero-portal__window img { mix-blend-mode: luminosity; opacity: 0.45; }
+    .portal__window::after, .hero-portal__window::after { background: linear-gradient(to top, rgba(90,62,12,0.90), rgba(90,62,12,0) 60%); }
+    .portal__frame polygon, .hero-portal__frame polygon { stroke: var(--logo-gold); stroke-width: 4; }
+    .hero-pin.is-live { background: var(--bg-canvas); }
+    .hero-pin.is-live .hero-portal__hint { color: var(--logo-deep); }
   </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
