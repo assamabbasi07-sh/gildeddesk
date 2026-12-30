@@ -1853,6 +1853,28 @@
     }
     @media (max-width: 520px) { .wk__btn { font-size: 13px; } .wk__line, .wk__progress b, .wk__progress > span { display: none; } .wk__side { gap: 12px; } }
     @media (max-height: 640px) { .wk__lede { display: none; } }
+
+    /* ==========================================================================
+       PORTAL ZOOM
+       ========================================================================== */
+    .portal { background: #161413; color: #FFFFFF; }
+    .portal__stage { position: relative; height: 80vh; min-height: 480px; overflow: hidden; }
+    .portal__window, .portal__window img, .portal__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .portal__window { background: radial-gradient(circle at 50% 40%, #6b5320, #241d12 70%); }
+    .portal__window img { object-fit: cover; }
+    .portal__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,20,19,0.82), rgba(22,20,19,0.1) 55%); }
+    .portal__frame, .portal__hint { display: none; }
+    .portal__copy { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 12%; text-align: center; }
+    .portal__copy h2 { color: #FFFFFF; font-size: clamp(30px, 5vw, 60px); margin-bottom: 20px; }
+    .portal.is-live { height: 260vh; }
+    .portal.is-live .portal__stage { position: sticky; top: var(--portal-top, 76px); height: calc(100vh - var(--portal-top, 76px)); }
+    .portal.is-live .portal__window { clip-path: polygon(50% 24%, 70% 70%, 30% 70%); }
+    .portal.is-live .portal__frame { display: block; pointer-events: none; overflow: visible; }
+    .portal__frame polygon { fill: none; stroke: #F2C14E; stroke-width: 3; }
+    .portal.is-live .portal__hint { display: block; position: absolute; left: 0; right: 0; bottom: 12%; margin: 0; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #F2C14E; }
+    .portal__hint span { display: block; margin-top: 8px; font-size: 18px; }
+    .portal.is-live .portal__copy { opacity: 0; visibility: hidden; }
+    .portal.is-live.is-open .portal__copy { visibility: visible; }
   </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -2057,6 +2079,20 @@
       </div>
       <button type="button" class="marquee__toggle" aria-pressed="false" aria-label="Pause moving banner">&#10074;&#10074;</button>
     </div>
+
+    <section class="portal" aria-labelledby="portalTitle">
+      <div class="portal__stage">
+        <p class="portal__hint">Scroll to step inside<span aria-hidden="true">&#8595;</span></p>
+        <div class="portal__window">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1920" alt="Bright open coworking floor" loading="lazy" decoding="async" onerror="this.style.opacity='0'" />
+        </div>
+        <svg class="portal__frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,24 70,70 30,70" vector-effect="non-scaling-stroke" /></svg>
+        <div class="portal__copy">
+          <h2 id="portalTitle">Step inside Glided Desk.</h2>
+          <a href="#plans" class="btn btn-gold">Explore plans</a>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= ASYMMETRIC WORKSPACE HUB (KICKSTART-INSPIRED) ================= -->
     <section class="hub-section" id="plans">
@@ -3355,6 +3391,52 @@
         pause.textContent = userPaused ? '\u25B6' : '\u275A\u275A';
         if (userPaused) film.pause(); else play();
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const portal = document.querySelector('.portal');
+      const win = portal.querySelector('.portal__window');
+      const img = win.querySelector('img');
+      const frame = portal.querySelector('.portal__frame polygon');
+      const hint = portal.querySelector('.portal__hint');
+      const copy = portal.querySelector('.portal__copy');
+      const header = document.querySelector('.site-header');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      // triangle corners as x,y percentages: closed, then large enough to cover the screen
+      const from = [50, 24, 70, 70, 30, 70];
+      const to = [50, -120, 250, 130, -150, 130];
+      let queued = false;
+
+      const paint = () => {
+        queued = false;
+        if (still.matches) return;
+        const top = header.offsetHeight;
+        portal.style.setProperty('--portal-top', `${top}px`);
+        const travel = portal.offsetHeight - (innerHeight - top);
+        const p = Math.min(Math.max((top - portal.getBoundingClientRect().top) / travel, 0), 1);
+        const zoom = Math.min(p / 0.75, 1);
+        const e = zoom * zoom * zoom;
+        const c = from.map((v, i) => (v + (to[i] - v) * e).toFixed(2));
+        win.style.clipPath = `polygon(${c[0]}% ${c[1]}%, ${c[2]}% ${c[3]}%, ${c[4]}% ${c[5]}%)`;
+        frame.setAttribute('points', `${c[0]},${c[1]} ${c[2]},${c[3]} ${c[4]},${c[5]}`);
+        img.style.transform = `scale(${1.35 - 0.35 * zoom})`;
+        hint.style.opacity = Math.max(1 - p * 6, 0);
+        const shown = Math.min(Math.max((p - 0.68) / 0.14, 0), 1);
+        copy.style.opacity = shown;
+        portal.classList.toggle('is-open', shown > 0);
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+
+      const setMode = () => {
+        portal.classList.toggle('is-live', !still.matches);
+        if (still.matches) [win, img, copy].forEach((el) => el.removeAttribute('style'));
+        else paint();
+      };
+      still.addEventListener('change', setMode);
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      setMode();
     })();
   </script>
 </body>
