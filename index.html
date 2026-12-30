@@ -1770,24 +1770,25 @@
       a *, button * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE8klEQVR4AbxWW0yURxT+ZrlYWGBBKqhUKmAgBKhaYlpjoj7YW/rQl5KK9LWt1qRJSR9qNXJvha0VpBEbQWsUTFtNW7APjYLVkjQoJmi7sbYUKyKtLiggLLdl/34zy4LLXtjdpPw55/9nzpxz5psz558zOgT4aJqWQu4hf01eFqAbBAyAE1bnbctN2LljRw7bR8gBUUAAuOLNTY2Nr5w/dw6nT3+Ds01Nr1K2KRAEAQGYnJz8tKysFBueMSCIHkpLS0DZ/gUBwJXmNDTUZ68wPMDxgkxsfSEet7q6IGUcex1+PsTvn8Xo6Ognp47uR+X7aRgdn0LTz2blwFheDjmmOn68/ALAFW4/crg6Zd87SxGlD8apH//FkMUGymE2m3G4pmYV29v9mN/3v4CO9f39/UUrbD8g5alwWK021Db2zs6laThYVQmpQ90nZge8t/yJQH7jiaK4LeuilcfvLppx/+GEagshoLFlsVhQVXkgjs0PyD6RTwC4osW9vb0fpkeb8E/fuHJ85qf76jv3VVdbC+rukjZzx9z1fQJAw4KGL/aEZyRH4MatYVjGrLj6+xDFsyQEo8BtsFqt+Li0NJwje8nz0rwAuJIEk8n0bvriTlzvfITQUB1aOwZhs3nyranDiTY7pa0nLYd8XgBULK/7vCB449oYHGu6i3XpUbjU8ZBiVxJCQCYDJ0ZpSXEwNfaRvZJXAHSUdbmtLS8p8jbu3BvD4LAVi0KD0NLuHoCcSeOLdmhpbgZt32Q7iyKP5BUArYy7d3+E9VkGnG01Y01qFDN/nGzPfo67kBCMwrRU2rJZQfZIHgEQ+QYWnJf+/vM3pD2tx5UbQ0haHobOHotHZ44BIQR3QsP1a9dkoXpZ+nKMzf16BMBsriouKsSmZ2OYcBraCSAlIQxdd0fn+nDfl3vBkaLCAh5a1io23ZJbAJqm5dSfPJHd3d2N5zMNMKlfz8YTMAx/9fgGQAhGgb+l9FFffzKbPt0WKhcAVAxiUakwVlSoM349S+4V0xASloQyAXV4Y0s86oszvHL+tkSn1U4XKqP07TTAjgsAyt6uOXRopSwuCU+GIjE+TO1/MsMPCCyLXQRvT2qiHqmJ8hwChLBHQfpioVoJ4C2yEzkBIEJZcAqrD3LLGL5V045k2ONiQpXh1ZtDyNtr8sgdNx9BJ5Tq7Iu+PBUqJwC0yK888FmcLCoaO9ER9kkHR6zQhwVhaspGqX8kBKNAE+nTXaGaAcDVq4JztK6O6naK0gepRv/gBCIUAGAtzwJvObAmLRI2iV5ZOr/cFaoZAFQtKCspCefvp5JPCAFDRDDGJqaYcJnIfXEpgoIFYqJC8FxGtEeOiQxBdloUbeyJ+trGJTO5IH3PLVQKAFevCo684arDHPYnkhGwjE2pjo4bO8YrWJtpAPPxH3dGlI3ry7VQKQBULC8pLpLFg6uHQgw+Bn0Ies3jkEn3y68DMHWNqLbs+8rfX7LfGYVgZnJruFinQqWjYDWLRt6FlhZOTg1O7CAD730Dw/YIyCR0RMMx7u9Xeud8jxeq1TICu+S9XjoTQsysXvab2/vx7fTN5/zlB2hq7ZPigFmIWf/GinLpZ48EYImNjZUdFz5zwQxHCB9vuygGIEhKTpFWyyWAomNfHq++Z+67uJBcYTR+RQS5OiHEbSHEe+TNC8xbOV+3jACB/H80n+f/AAAA//8EQfk+AAAABklEQVQDAPU49l+UkDONAAAAAElFTkSuQmCC") 16 2, pointer; }
       input:not([type="checkbox"]):not([type="date"]):not([type="submit"]), textarea { cursor: text; }
     }
-    .pyramid { display: none; }
+    .hero-portal { display: none; }
     @media (min-width: 1024px) {
-      .pyramid { display: block; position: absolute; right: 9%; top: 50%; width: 220px; height: 200px; margin-top: -100px; perspective: 900px; pointer-events: none; }
+      .hero-portal { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+      .hero-portal__window, .hero-portal__window img, .hero-portal__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .hero-portal__window { background: radial-gradient(circle at 75% 45%, #6b5320, #241d12 70%); clip-path: polygon(80% 22%, 93% 68%, 67% 68%); }
+      .hero-portal__window img { object-fit: cover; }
+      .hero-portal__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,20,19,0.82), rgba(22,20,19,0) 60%); }
+      .hero-portal__frame { overflow: visible; }
+      .hero-portal__frame polygon { fill: none; stroke: var(--mustard-bright); stroke-width: 3; stroke-linejoin: round; }
+      .hero-portal__copy { position: absolute; left: 24px; right: 24px; bottom: 12%; text-align: center; opacity: 0; visibility: hidden; }
+      .hero-portal__copy h2 { color: #FFFFFF; font-size: clamp(34px, 5vw, 60px); margin-bottom: 20px; }
+      .hero-portal.is-open .hero-portal__copy { visibility: visible; pointer-events: auto; }
+      .hero-portal__hint { display: none; }
+
+      .hero-pin.is-live { height: 240vh; background: var(--bg-dark); }
+      .hero-pin.is-live .hero { position: sticky; top: var(--pin-top, 113px); height: var(--hero-h, calc(100vh - 113px)); min-height: 0; }
+      .hero-pin.is-live .hero-portal__hint { display: block; position: absolute; margin: 0; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mustard-bright); }
+      .hero-pin.is-live ~ .portal { display: none; }
     }
-    .pyramid__view { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -14deg)) rotateY(var(--ry, 0deg)); transition: transform 0.4s var(--ease); }
-    .pyramid__spin { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(32deg); }
-    .pyramid__face { position: absolute; left: 0; bottom: 0; width: 220px; height: 228.25px; overflow: visible; transform-origin: 50% 100%; transform: rotateY(var(--turn)) translateZ(110px) rotateX(28.81deg); }
-    .pyramid__ring { position: absolute; left: 50%; top: 62%; width: 360px; height: 360px; margin: -180px 0 0 -180px; border: 1.5px solid rgba(242, 193, 78, 0.55); border-radius: 50%; transform: rotateX(90deg); }
-    .pyramid__ring::after { content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--mustard-bright); box-shadow: 0 0 18px 5px rgba(242, 193, 78, 0.65); }
-    @media (prefers-reduced-motion: no-preference) {
-      .pyramid__spin { animation: spin3d 16s linear infinite; }
-      .pyramid__ring { animation: orbit 7s linear infinite; }
-      .pyramid { animation: float3d 5s ease-in-out infinite alternate; }
-      body.motion-paused .pyramid, body.motion-paused .pyramid * { animation-play-state: paused; }
-    }
-    @keyframes spin3d { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
-    @keyframes orbit { from { transform: rotateX(90deg) rotateZ(0deg); } to { transform: rotateX(90deg) rotateZ(-360deg); } }
-    @keyframes float3d { from { translate: 0 -12px; } to { translate: 0 14px; } }
     /* ==========================================================================
        PORTAL ZOOM
        ========================================================================== */
@@ -1953,6 +1954,7 @@
 
   <main id="top">
     <!-- ================= EDITORIAL HERO ================= -->
+    <div class="hero-pin">
     <section class="hero" aria-label="Hero Introduction">
       <div class="hero__media img-fallback">
         <img
@@ -1964,7 +1966,6 @@
       </div>
 
       <div class="container hero__content">
-        <div class="pyramid" aria-hidden="true"><div class="pyramid__view"><div class="pyramid__spin"><svg class="pyramid__face" style="--turn:0deg" viewBox="0 0 220 228.25"><path d="M110 0L220 228.25H0Z" fill="rgba(242,193,78,0.34)" stroke="#F2C14E" stroke-width="2" stroke-linejoin="round"/><path d="M110 46L182 204H38Z" fill="none" stroke="#F2C14E" stroke-opacity="0.4"/></svg><svg class="pyramid__face" style="--turn:90deg" viewBox="0 0 220 228.25"><path d="M110 0L220 228.25H0Z" fill="rgba(227,169,23,0.18)" stroke="#F2C14E" stroke-width="2" stroke-linejoin="round"/><path d="M110 46L182 204H38Z" fill="none" stroke="#F2C14E" stroke-opacity="0.4"/></svg><svg class="pyramid__face" style="--turn:180deg" viewBox="0 0 220 228.25"><path d="M110 0L220 228.25H0Z" fill="rgba(242,193,78,0.34)" stroke="#F2C14E" stroke-width="2" stroke-linejoin="round"/><path d="M110 46L182 204H38Z" fill="none" stroke="#F2C14E" stroke-opacity="0.4"/></svg><svg class="pyramid__face" style="--turn:270deg" viewBox="0 0 220 228.25"><path d="M110 0L220 228.25H0Z" fill="rgba(227,169,23,0.18)" stroke="#F2C14E" stroke-width="2" stroke-linejoin="round"/><path d="M110 46L182 204H38Z" fill="none" stroke="#F2C14E" stroke-opacity="0.4"/></svg></div><div class="pyramid__ring"></div></div></div>
         <div class="hero__copy">
           <div class="eyebrow eyebrow--light">DHA Raya Phase 6 &bull; Lahore</div>
           <h1>Boutique workspaces crafted for <span class="hl">focus, ambition,</span> and effortless workdays.</h1>
@@ -2002,7 +2003,19 @@
           </div>
         </div>
       </div>
+          <div class="hero-portal">
+        <div class="hero-portal__window">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1920" alt="Bright open coworking floor" decoding="async" onerror="this.style.opacity='0'" />
+        </div>
+        <svg class="hero-portal__frame" aria-hidden="true"><polygon /></svg>
+        <p class="hero-portal__hint" aria-hidden="true">Scroll to step inside &#8595;</p>
+        <div class="hero-portal__copy">
+          <h2>Step inside Glided Desk.</h2>
+          <a href="#plans" class="btn btn-gold">Explore plans</a>
+        </div>
+      </div>
     </section>
+    </div>
 
     <div class="marquee">
       <div class="marquee__viewport">
@@ -3266,15 +3279,6 @@
           });
           card.addEventListener('pointerleave', () => { card.style.transform = ''; });
         });
-
-      const hero = document.querySelector('.hero');
-      const view = document.querySelector('.pyramid__view');
-      hero.addEventListener('pointermove', (e) => {
-        if (still.matches || document.body.classList.contains('motion-paused')) return;
-        const r = hero.getBoundingClientRect();
-        view.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 30}deg`);
-        view.style.setProperty('--rx', `${-14 - ((e.clientY - r.top) / r.height - 0.5) * 20}deg`);
-      });
     })();
   </script>
   <script>
@@ -3321,6 +3325,67 @@
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', queue);
       setMode();
+    })();
+  </script>
+  <script>
+    (() => {
+      const pin = document.querySelector('.hero-pin');
+      const hero = pin.querySelector('.hero');
+      const layer = hero.querySelector('.hero-portal');
+      const win = layer.querySelector('.hero-portal__window');
+      const img = win.querySelector('img');
+      const frame = layer.querySelector('polygon');
+      const hint = layer.querySelector('.hero-portal__hint');
+      const copy = layer.querySelector('.hero-portal__copy');
+      const text = hero.querySelector('.hero__copy');
+      const behind = [hero.querySelector('.hero__content'), hero.querySelector('.hero__trust')];
+      const header = document.querySelector('.site-header');
+      const wide = matchMedia('(min-width: 1024px) and (min-height: 640px)');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      let queued = false;
+
+      const paint = () => {
+        queued = false;
+        if (!matchMedia('(min-width: 1024px)').matches) return;
+        const live = wide.matches && !still.matches;
+        pin.classList.toggle('is-live', live);
+        pin.style.setProperty('--pin-top', `${header.offsetHeight}px`);
+        // fill exactly what is visible under the header, with or without the top utility bar
+        pin.style.setProperty('--hero-h', `${innerHeight - header.getBoundingClientRect().bottom}px`);
+        const W = hero.clientWidth, H = hero.clientHeight;
+        let p = 0;
+        if (live) {
+          const travel = pin.offsetHeight - H;
+          p = Math.min(Math.max((header.offsetHeight - pin.getBoundingClientRect().top) / travel, 0), 1);
+        }
+        // closed triangle sits in the free space to the right of the headline
+        const left = text.offsetLeft + text.offsetParent.offsetLeft + text.offsetWidth + 24;
+        const side = Math.min(380, W - left - 40);
+        const cx = left + (W - left - 40) / 2;
+        const base = H * 0.5 + side * 0.43;
+        const from = [cx, base - side * 0.87, cx + side / 2, base, cx - side / 2, base];
+        const to = [W * 0.5, -1.5 * H, W * 2.5, 1.3 * H, -1.5 * W, 1.3 * H];
+        const zoom = Math.min(p / 0.75, 1);
+        const e = zoom * zoom * zoom;
+        const c = from.map((v, i) => (v + (to[i] - v) * e).toFixed(1));
+        win.style.clipPath = `polygon(${c[0]}px ${c[1]}px, ${c[2]}px ${c[3]}px, ${c[4]}px ${c[5]}px)`;
+        frame.setAttribute('points', `${c[0]},${c[1]} ${c[2]},${c[3]} ${c[4]},${c[5]}`);
+        img.style.transform = `scale(${1.35 - 0.35 * zoom})`;
+        hint.style.left = `${cx}px`;
+        hint.style.top = `${base + 16}px`;
+        hint.style.opacity = Math.max(1 - p * 6, 0);
+        const shown = Math.min(Math.max((p - 0.68) / 0.14, 0), 1);
+        copy.style.opacity = shown;
+        layer.classList.toggle('is-open', shown > 0);
+        // once covered, the hero text underneath leaves the tab order
+        behind.forEach((el) => { el.style.visibility = zoom === 1 ? 'hidden' : ''; });
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+      still.addEventListener('change', paint);
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      document.fonts.ready.then(queue);
+      paint();
     })();
   </script>
 </body>
