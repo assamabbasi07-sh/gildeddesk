@@ -9,7 +9,7 @@
   <meta property="og:description" content="Hospitality-driven coworking spaces, dedicated desks, private team suites, and client-ready meeting rooms in Sector M, DHA Raya, Lahore." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glideddesk.com/" />
-  <meta name="theme-color" content="#8C661F" />
+  <meta name="theme-color" content="#2A2319" />
 
   <!-- Google Fonts: Marcellus (editorial display serif) + Plus Jakarta Sans (crisp UI & tabular pricing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1665,111 +1665,6 @@
       .js .reveal { opacity: 1; transform: none; }
     }
 
-    /* ==========================================================================
-       MUSTARD & MOTION LAYER
-       ========================================================================== */
-    :root {
-      --mustard: #E3A917;
-      --mustard-bright: #F2C14E;
-      --mustard-wash: #FFF6DC;
-      --accent: #A87708;
-      --accent-hover: #805A05;
-      --accent-soft: rgba(227, 169, 23, 0.16);
-      --bg-sand: #FCF3D9;
-      --bg-champagne: #FDEFC6;
-    }
-    .btn-gold { position: relative; overflow: hidden; isolation: isolate; background-color: var(--mustard); border-color: var(--mustard); color: #161413; }
-    .btn-gold:hover { background-color: var(--mustard-bright); border-color: var(--mustard-bright); box-shadow: 0 12px 28px -10px rgba(227, 169, 23, 0.75); }
-    .btn-gold::after {
-      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; z-index: -1;
-      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent);
-      transform: translateX(-150%) skewX(-18deg);
-    }
-    .btn-gold:hover::after { transform: translateX(350%) skewX(-18deg); transition: transform 0.7s var(--ease); }
-    .btn svg { transition: transform 0.25s var(--ease); }
-    .btn:hover svg { transform: translateX(3px); }
-
-    .scroll-progress {
-      position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 300; pointer-events: none;
-      background: linear-gradient(90deg, var(--mustard), var(--mustard-bright));
-      transform: scaleX(0); transform-origin: left;
-    }
-
-    .hero h1 .hl {
-      color: var(--mustard-bright);
-      background: linear-gradient(var(--mustard), var(--mustard)) left bottom / 100% 3px no-repeat;
-    }
-    .hero__scrim::after {
-      content: ""; position: absolute; width: 55vmax; height: 55vmax; right: -18vmax; top: -22vmax; border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 193, 78, 0.38), transparent 65%);
-    }
-
-    .marquee { display: flex; align-items: center; background: var(--mustard); color: #161413; overflow: hidden; }
-    .marquee__viewport { flex: 1; overflow: hidden; }
-    .marquee__track { display: flex; width: max-content; }
-    .marquee__list { display: flex; list-style: none; margin: 0; padding: 0; }
-    .marquee__list li { display: flex; align-items: center; gap: 28px; padding: 14px 0 14px 28px; white-space: nowrap; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
-    .marquee__list li::after { content: "\25C6"; font-size: 8px; }
-    .marquee__toggle { flex-shrink: 0; width: 44px; height: 44px; margin-inline: 4px; border-radius: 50%; display: none; align-items: center; justify-content: center; color: #161413; font-size: 13px; font-weight: 800; }
-    .marquee__toggle:focus-visible { outline: 2px solid #161413; outline-offset: -4px; }
-
-    .section--sand { background: radial-gradient(circle at 92% 8%, rgba(227,169,23,0.20), transparent 38%), var(--bg-sand); }
-
-    .pillar-card, .leader-card, .quote-card, .amenity-tile, .sister-card {
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
-    }
-    .pillar-card:hover, .leader-card:hover, .quote-card:hover, .amenity-tile:hover, .sister-card:hover {
-      transform: translateY(-6px); border-color: var(--mustard);
-      box-shadow: 0 20px 36px -18px rgba(168, 119, 8, 0.50);
-    }
-    .quote-card { border-top: 4px solid var(--mustard); }
-    .leader-portrait img { transition: transform 0.6s var(--ease); }
-    .leader-portrait { overflow: hidden; }
-    .leader-card:hover .leader-portrait img { transform: scale(1.04); }
-    .stat strong { color: var(--accent-hover); }
-
-    .cta-band { background: linear-gradient(120deg, var(--mustard-bright), var(--mustard) 55%, #D49708); color: #161413; border-top: 0; }
-    .cta-band h2, .cta-band p, .cta-band .eyebrow--light { color: #161413; }
-    .cta-band .eyebrow--light::before { background-color: #161413; }
-    .cta-band .btn-gold { background: #161413; border-color: #161413; color: #FFFFFF; }
-    .cta-band .btn-outline-light { color: #161413; border-color: #161413; background: rgba(255,255,255,0.25); }
-    .cta-band .btn-outline-light:hover { background: #FFFFFF; }
-    .cta-band :focus-visible { outline: 3px solid #161413; outline-offset: 3px; }
-
-    @keyframes riseIn { from { opacity: 0; transform: translateY(28px) scale(0.97); } }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero__copy > * { animation: riseIn 0.8s var(--ease) backwards; }
-      .hero__copy > :nth-child(2) { animation-delay: 0.10s; }
-      .hero__copy > :nth-child(3) { animation-delay: 0.22s; }
-      .hero__copy > :nth-child(4) { animation-delay: 0.34s; }
-      .hero h1 .hl { animation: underline 0.9s 0.8s var(--ease) backwards; }
-      .hero__scrim::after { animation: glow 9s ease-in-out infinite alternate; }
-      .marquee__track { animation: marquee 32s linear infinite; }
-      .marquee__toggle { display: inline-flex; }
-      .marquee.is-paused .marquee__track, .marquee__viewport:hover .marquee__track { animation-play-state: paused; }
-      body.motion-paused .hero__scrim::after { animation-play-state: paused; }
-      .pop-wait { opacity: 0; }
-      .pop-in { animation: riseIn 0.7s var(--ease) backwards; animation-delay: var(--delay, 0ms); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee__list { flex-wrap: wrap; justify-content: center; }
-      .marquee__list li { padding-block: 8px; }
-      .marquee__track { width: 100%; }
-      .marquee__list[aria-hidden="true"] { display: none; }
-    }
-    @keyframes underline { from { background-size: 0% 3px; } }
-    @keyframes glow { to { transform: translate(-8vmax, 6vmax) scale(1.15); } }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
-    /* ==========================================================================
-       LOGO CURSOR & 3D LAYER
-       ========================================================================== */
-    @media (hover: hover) and (pointer: fine) {
-      html, body { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFEElEQVR4AbxWa1CUVRh+znK/yG0BV5BUllIihtEVZqpRKHWIaUoaRVLwR5OZygSTk5ZZclko2c1kZUaaSbpMQmP5o5F+RCjBTDUDM45S8oNmwCRiuAjKbVfYZbf3HHZ3kL1vI9+c99ze97zvc873fuf5JPDyMZlMcpIBku9IVnnpBl4DoIC1Bfv2xhcdPpxH/c9JvCpeAaAdZzVduZJztaUFly9/jx+bml6kuUxvEHgFQK/Xf1JVVQkKKqSyUgmaO7MsAChoXmNjg6KvtxeMMTyeEITbfX3gc6Tb7SkIj09Ap9N9fLqqSsTx92NQHkoSfXV1NbhODDyoPAJAOzykqamRj43fE7svyJYhPTkcO7fGYHR0FJ/V1SVxGw/iu/8VkOOQsbGxck3NWQoO+EiAAztXi1jHCtfA14fhnKYG3IZsA4XCjYrcuGG1YHL07ZKSWKPRKEa5mTFYGeUv+jJpAApzZNBqtSCAsTT5DolbxS0AtKOowcHB95qbfyKnJhJg13MrRWupinYnIDjQB/UXLoBsT/A1Fp2z1i0A5KC0pPitYGqxLi4IQQESKDaE8aFVIlf44WBuPAwGAz6qrOS2p6xKJx2XAGgn8d3d3Ufa29rEe5fRsW9JC4cPvfOlfg+8HIfoCD9xOdGaIr52qc3SsUsAtKD63ePHfBljyM2KwfWeKWzZFEnTtiUwwAfFexIWLidlhS9ZnCZxWpwCoB2kdnZ0FJCAZ312RjTm9CY8r5A6dJq/XYaE2AC0XrsGWlfIfTg0JoVTAKRXnzz5PjXAts1RuHV7GjGRfrBkv1AsqfirOb5/rZg1r1WJgYPKIQBC/iwRTnbXzZv03TPk75Ch718dkuJ5fjnwZp7OeSYaT8lD8EdXFyeqF7gvs8qmkdjMmCcomzUV5WUA48WEzckr0DugRWJ8ENx5PnwtUZiVl5XyL0MjBnYquwBMJlNew8VvFP39/Vgl9UeKPBQhQb7opROQr3Z9AjyOIjkMWzdGgPtoaLioIJ92icoGABn6EKmo1CoVKPEpo0H3fRgGRh5gds6IS1eHsO/Un07lTMPfHAMsuWAmKjX3LRSLKhsApDtYd/78Wk4uO9KjMDyuR/qT4eL9kw5Dd2d541B67szgr36d0G9YE7KYqHhmviEUi6qHABBCTjhltec0gly2Z0QJUzm995HxOdHfREfbWJEKR7JxfRiMWLiu+QJXRPUQAFpwtObsp7GcVPYTuUjMt114qC9mHsyDf2Jk41FxRVRWALR7QThf1NcLUjlC5DI1My+CScP9MK0jABKGG3QTOsuBGz2TxPFMrLNUzojKCoCMS6uUymD6/PDmK/Hg5DIxbUAA/fUUlN7Ctz8PwTBvwv0pAzq7Jx3KxPQ8XdeT1iT9oX1Y+HJEVAIA7V4QDv/DjSYyef2lOMIDTGkNCKb7nQ+MRpNgwYyUMLiSJx6z/VQdEZUAQAGqlRXlnDxQnJ+AQHPQCTqBOLrXecI9nRqBlMRQh8nHbexJbubCfwP3aY+oJLT7NCKNgl9aWwWJ5G+TEZ6FMjmtRwQlIB/NUA4EB1rw8hnPxQ5RpXGPJ/h/PXf3z8gs1u/5HUm7fhPS3DGOX7vui35L5xjart8TfYve05b75jF4LLWqmjcfcABaqVTKBzbCGKPbkIl5xpi1Lyb+Z7UuUc49xHEA5V9+9XXt8Ojd9uUUlVp9iRDslTDG7jDGikmylllepXj9/AQIyKMrrjz/BwAA//8/iEOIAAAABklEQVQDAPtI0l/RVs1IAAAAAElFTkSuQmCC") 16 2, auto; }
-      a, button, summary, select, label, [role="button"], .gallery-tile, input[type="checkbox"], input[type="date"], input[type="submit"],
-      a *, button * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE8klEQVR4AbxWW0yURxT+ZrlYWGBBKqhUKmAgBKhaYlpjoj7YW/rQl5KK9LWt1qRJSR9qNXJvha0VpBEbQWsUTFtNW7APjYLVkjQoJmi7sbYUKyKtLiggLLdl/34zy4LLXtjdpPw55/9nzpxz5psz558zOgT4aJqWQu4hf01eFqAbBAyAE1bnbctN2LljRw7bR8gBUUAAuOLNTY2Nr5w/dw6nT3+Ds01Nr1K2KRAEAQGYnJz8tKysFBueMSCIHkpLS0DZ/gUBwJXmNDTUZ68wPMDxgkxsfSEet7q6IGUcex1+PsTvn8Xo6Ognp47uR+X7aRgdn0LTz2blwFheDjmmOn68/ALAFW4/crg6Zd87SxGlD8apH//FkMUGymE2m3G4pmYV29v9mN/3v4CO9f39/UUrbD8g5alwWK021Db2zs6laThYVQmpQ90nZge8t/yJQH7jiaK4LeuilcfvLppx/+GEagshoLFlsVhQVXkgjs0PyD6RTwC4osW9vb0fpkeb8E/fuHJ85qf76jv3VVdbC+rukjZzx9z1fQJAw4KGL/aEZyRH4MatYVjGrLj6+xDFsyQEo8BtsFqt+Li0NJwje8nz0rwAuJIEk8n0bvriTlzvfITQUB1aOwZhs3nyranDiTY7pa0nLYd8XgBULK/7vCB449oYHGu6i3XpUbjU8ZBiVxJCQCYDJ0ZpSXEwNfaRvZJXAHSUdbmtLS8p8jbu3BvD4LAVi0KD0NLuHoCcSeOLdmhpbgZt32Q7iyKP5BUArYy7d3+E9VkGnG01Y01qFDN/nGzPfo67kBCMwrRU2rJZQfZIHgEQ+QYWnJf+/vM3pD2tx5UbQ0haHobOHotHZ44BIQR3QsP1a9dkoXpZ+nKMzf16BMBsriouKsSmZ2OYcBraCSAlIQxdd0fn+nDfl3vBkaLCAh5a1io23ZJbAJqm5dSfPJHd3d2N5zMNMKlfz8YTMAx/9fgGQAhGgb+l9FFffzKbPt0WKhcAVAxiUakwVlSoM349S+4V0xASloQyAXV4Y0s86oszvHL+tkSn1U4XKqP07TTAjgsAyt6uOXRopSwuCU+GIjE+TO1/MsMPCCyLXQRvT2qiHqmJ8hwChLBHQfpioVoJ4C2yEzkBIEJZcAqrD3LLGL5V045k2ONiQpXh1ZtDyNtr8sgdNx9BJ5Tq7Iu+PBUqJwC0yK888FmcLCoaO9ER9kkHR6zQhwVhaspGqX8kBKNAE+nTXaGaAcDVq4JztK6O6naK0gepRv/gBCIUAGAtzwJvObAmLRI2iV5ZOr/cFaoZAFQtKCspCefvp5JPCAFDRDDGJqaYcJnIfXEpgoIFYqJC8FxGtEeOiQxBdloUbeyJ+trGJTO5IH3PLVQKAFevCo684arDHPYnkhGwjE2pjo4bO8YrWJtpAPPxH3dGlI3ry7VQKQBULC8pLpLFg6uHQgw+Bn0Ies3jkEn3y68DMHWNqLbs+8rfX7LfGYVgZnJruFinQqWjYDWLRt6FlhZOTg1O7CAD730Dw/YIyCR0RMMx7u9Xeud8jxeq1TICu+S9XjoTQsysXvab2/vx7fTN5/zlB2hq7ZPigFmIWf/GinLpZ48EYImNjZUdFz5zwQxHCB9vuygGIEhKTpFWyyWAomNfHq++Z+67uJBcYTR+RQS5OiHEbSHEe+TNC8xbOV+3jACB/H80n+f/AAAA//8EQfk+AAAABklEQVQDAPU49l+UkDONAAAAAElFTkSuQmCC") 16 2, pointer; }
-      input:not([type="checkbox"]):not([type="date"]):not([type="submit"]), textarea { cursor: text; }
-    }
     .hero-portal { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
     .hero-portal__window, .hero-portal__window img, .hero-portal__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hero-portal__window { clip-path: polygon(0 0, 0 0, 0 0); }
@@ -1820,6 +1715,36 @@
     .hero-portal__window { background: linear-gradient(160deg, #C29A45, #A87D2A 55%, #8C661F); }
     .hero-portal__window::after { background: linear-gradient(to top, rgba(90,62,12,0.90), rgba(90,62,12,0) 60%); }
     .hero-portal__frame polygon { stroke: var(--logo-gold); stroke-width: 4; }
+
+    /* ==========================================================================
+       REFINEMENT: one logo gold, warm neutrals, flat surfaces
+       ========================================================================== */
+    :root {
+      --logo-gold: #A87D2A; --logo-deep: #7D5A17;
+      --accent: #8C661F; --accent-hover: #6A4C12; --accent-soft: #F3EEE3;
+      --mustard: #A87D2A; --mustard-bright: #A87D2A;
+      --ink-primary: #1A1815; --ink-body: #524D46;
+      --bg-canvas: #FFFFFF; --bg-sand: #F7F5F1; --bg-champagne: #F3F0EA;
+      --bg-dark: #2A2319; --bg-footer: #2A2319; --ink-footer: #D9D2C5;
+    }
+    .js .reveal { opacity: 1; transform: none; }
+    .btn { border-radius: 4px; }
+    .btn-gold, .btn-primary, .cta-band .btn-gold, .filter-pill.active { background: var(--logo-deep); border-color: var(--logo-deep); color: #FFFFFF; }
+    .btn-gold:hover, .btn-primary:hover, .cta-band .btn-gold:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: none; }
+    .utility-bar { background: var(--bg-dark); }
+    .hero__scrim { background: linear-gradient(95deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 50%, rgba(247,245,241,0.70) 100%); }
+    .hero h1 { letter-spacing: -0.01em; }
+    .section--sand { background: var(--bg-sand); }
+    .section--white { background: #FFFFFF; }
+    .eyebrow::before { display: none; }
+    .pillar-card, .quote-card, .leader-card, .sister-card, .amenity-tile { box-shadow: none; }
+    .pillar-card:hover, .leader-card:hover, .sister-card:hover, .amenity-tile:hover { transform: none; box-shadow: none; }
+    .amenity-tile { background: #FFFFFF; }
+    .cta-band { background: var(--bg-sand); color: var(--ink-primary); border-top: 1px solid var(--border-strong); }
+    .cta-band h2 { color: var(--ink-primary); }
+    .cta-band p { color: var(--ink-body); }
+    .cta-band .btn-outline-light { color: var(--ink-primary); border-color: var(--ink-primary); background: transparent; }
+    .cta-band .btn-outline-light:hover { background: #FFFFFF; }
   </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -1978,7 +1903,7 @@
       <div class="container hero__content">
         <div class="hero__copy">
           <div class="eyebrow eyebrow--light">DHA Raya Phase 6 &bull; Lahore</div>
-          <h1>Boutique workspaces crafted for <span class="hl">focus, ambition,</span> and effortless workdays.</h1>
+          <h1>Boutique workspaces crafted for focus, ambition, and effortless workdays.</h1>
           <p class="hero__lead">
             Flexible hot desks, dedicated setups, private team suites, and client-ready boardrooms in Sector M, DHA Raya — designed with hospitality-grade comfort and calm focus.
           </p>
@@ -2027,22 +1952,11 @@
     </section>
     </div>
 
-    <div class="marquee">
-      <div class="marquee__viewport">
-        <div class="marquee__track">
-          <ul class="marquee__list" aria-label="What we offer"><li>Hot Desks</li><li>Dedicated Desks</li><li>Private Team Suites</li><li>Meeting Rooms</li><li>Day Passes</li><li>DHA Raya, Lahore</li></ul>
-          <ul class="marquee__list" aria-hidden="true"><li>Hot Desks</li><li>Dedicated Desks</li><li>Private Team Suites</li><li>Meeting Rooms</li><li>Day Passes</li><li>DHA Raya, Lahore</li></ul>
-        </div>
-      </div>
-      <button type="button" class="marquee__toggle" aria-pressed="false" aria-label="Pause moving banner">&#10074;&#10074;</button>
-    </div>
-
     <!-- ================= ASYMMETRIC WORKSPACE HUB (KICKSTART-INSPIRED) ================= -->
     <section class="hub-section" id="plans">
       <div class="container">
         <div class="hub-topbar reveal">
           <div>
-            <div class="eyebrow">Glided Desk &bull; Flagship Location</div>
             <h2>Glided Desk | DHA Raya, Lahore</h2>
           </div>
           <a href="#location" class="location-pin-link">
@@ -2128,7 +2042,6 @@
             <div class="reveal">
               <div class="block-title-row">
                 <h3>Workspace Plans</h3>
-                <span class="badge">Transparent Options</span>
               </div>
 
               <div class="block-subtitle">Monthly Memberships</div>
@@ -2325,7 +2238,7 @@
                   </div>
                 </article>
               </div>
-              <p class="pricing-footnote">*Illustrative demo pricing &amp; capacity estimates (excluding applicable taxes). Confirm final rates and inclusions with Glided Desk prior to launch.</p>
+              <p class="pricing-footnote">*Indicative rates and capacities, excluding taxes. Please confirm when you book.</p>
             </div>
 
             <!-- 4. Amenities 4x2 Grid + Modal Trigger -->
@@ -2537,7 +2450,7 @@
                   <span>Book My Tour</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
-                <p class="form-note">Demo preview form — responds within 2 business hours in production.</p>
+                <p class="form-note">This demo form does not send yet. Please call or WhatsApp us.</p>
               </form>
 
               <div class="form-success" id="formSuccess" role="status" aria-live="polite">
@@ -2569,7 +2482,6 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="eyebrow">The Difference</div>
             <h2>Why professionals choose Glided Desk</h2>
           </div>
           <p>Thoughtfully designed for teams and individuals who have outgrown noisy cafés and want an inspiring workspace without long-term lease headaches.</p>
@@ -2612,7 +2524,6 @@
           </div>
         </div>
         <div class="about-content reveal">
-          <div class="eyebrow">About Glided Desk</div>
           <h2>Hospitality heritage, reimagined for the modern workday.</h2>
           <p>
             Glided Desk was created around a simple belief: a well-designed workspace does more than provide a desk — it elevates focus, welcomes clients with confidence, and makes daily work feel effortless.
@@ -2662,10 +2573,9 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="eyebrow">Space Gallery</div>
             <h2>Step inside DHA Raya’s calmest workspace</h2>
           </div>
-          <p>Curated placeholder photography showing our design direction — replace with Glided Desk’s dedicated architectural shoot before launch.</p>
+          <p>Representative photography of lounges, desks, suites and meeting rooms.</p>
         </div>
 
         <div class="filter-pills reveal" role="tablist" aria-label="Filter gallery by space type">
@@ -2717,53 +2627,11 @@
     </section>
 
     <!-- ================= TESTIMONIALS (PLACEHOLDER FOR VERIFIED REVIEWS) ================= -->
-    <section class="section section--sand">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Member Voices</div>
-            <h2>Trusted by founders, consultants &amp; teams</h2>
-          </div>
-          <div class="rating-pill">
-            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span class="tabular">4.9 / 5.0*</span>
-            <span style="color:var(--ink-muted); font-weight:500;">Google Reviews Slot</span>
-          </div>
-        </div>
-
-        <div class="quotes-grid reveal">
-          <article class="quote-card">
-            <blockquote>“Finally a workspace in DHA Raya that feels calm and executive when hosting international clients. The interiors and onsite support make all the difference.”</blockquote>
-            <div class="quote-author">
-              <strong>Sample Member Name*</strong>
-              <span>Founder &bull; Private Office Member</span>
-            </div>
-          </article>
-          <article class="quote-card">
-            <blockquote>“Switching from working at home to a Dedicated Desk transformed my daily productivity. Fast Wi-Fi, great coffee, and zero noise distractions.”</blockquote>
-            <div class="quote-author">
-              <strong>Sample Member Name*</strong>
-              <span>Senior Software Consultant &bull; Dedicated Desk</span>
-            </div>
-          </article>
-          <article class="quote-card">
-            <blockquote>“We book the meeting rooms for our quarterly strategy sessions. Easy parking, spotless presentation setups, and genuinely warm hospitality.”</blockquote>
-            <div class="quote-author">
-              <strong>Sample Client Name*</strong>
-              <span>Operations Lead &bull; Meeting Room Client</span>
-            </div>
-          </article>
-        </div>
-        <p class="pricing-footnote">*Placeholder testimonials illustrating layout — replace with verified Google Reviews or approved member quotes prior to publishing.</p>
-      </div>
-    </section>
-
     <!-- ================= LEADERSHIP SNAPSHOT ================= -->
     <section class="section section--white">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="eyebrow">Leadership</div>
             <h2>The people behind Glided Desk</h2>
           </div>
           <p>Experienced business and hospitality leaders committed to building Lahore’s most welcoming coworking address.</p>
@@ -2803,7 +2671,6 @@
     <!-- ================= DARK CONVERSION BAND ================= -->
     <section class="cta-band">
       <div class="container reveal">
-        <div class="eyebrow eyebrow--light" style="justify-content:center;">Visit DHA Raya</div>
         <h2>Your desk in DHA Raya is waiting.</h2>
         <p>Experience the atmosphere, acoustics, and service standards in person. Book a complimentary walkthrough today — no commitment required.</p>
         <div class="cta-band__actions">
@@ -3210,71 +3077,6 @@
           toggleModal(lightboxModal, false);
         }
       });
-    })();
-  </script>
-  <script>
-    (() => {
-      const bar = document.createElement('div');
-      bar.className = 'scroll-progress';
-      bar.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(bar);
-      let queued = false;
-      const paint = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-        queued = false;
-      };
-      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-      paint();
-
-      const marquee = document.querySelector('.marquee');
-      const toggle = marquee.querySelector('.marquee__toggle');
-      toggle.addEventListener('click', () => {
-        const paused = marquee.classList.toggle('is-paused');
-        document.body.classList.toggle('motion-paused', paused);
-        toggle.setAttribute('aria-pressed', String(paused));
-        toggle.textContent = paused ? '\u25B6' : '\u275A\u275A';
-      });
-
-      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const io = new IntersectionObserver((entries) => {
-        entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
-          const el = entry.target;
-          el.style.setProperty('--delay', `${i * 90}ms`);
-          el.classList.replace('pop-wait', 'pop-in');
-          el.addEventListener('animationend', function done(ev) {
-            if (ev.target !== el) return;
-            el.classList.remove('pop-in');
-            el.removeEventListener('animationend', done);
-          });
-          io.unobserve(el);
-        });
-      }, { threshold: 0.15 });
-      document.querySelectorAll('.pillar-card, .leader-card, .quote-card, .amenity-tile, .sister-card, .plan-card, .gallery-tile, .stat')
-        .forEach((el) => {
-          if (el.closest('dialog, [role="dialog"]')) return;
-          el.classList.add('pop-wait');
-          io.observe(el);
-        });
-    })();
-  </script>
-  <script>
-    (() => {
-      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      const still = matchMedia('(prefers-reduced-motion: reduce)');
-
-      document.querySelectorAll('.plan-card, .pillar-card, .leader-card, .quote-card, .sister-card, .amenity-tile, .gallery-tile')
-        .forEach((card) => {
-          card.addEventListener('pointermove', (e) => {
-            if (still.matches) return;
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            const max = r.width > 500 ? 4 : 9;
-            card.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-4px)`;
-          });
-          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-        });
     })();
   </script>
   <script>
