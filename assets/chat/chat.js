@@ -1,4 +1,4 @@
-// Support chat: answers only from information published on this site, otherwise hands off to WhatsApp.
+// Zoya, text and voice support: answers only from information published on this site, otherwise hands off to WhatsApp.
 (() => {
   const WHATSAPP = 'https://wa.me/923250001276';
 
@@ -51,11 +51,72 @@
   const log = el('div', { className: 'gd-chat__log' });
   log.setAttribute('role', 'log');
   log.setAttribute('aria-live', 'polite');
+  // ---- Voice (Web Speech API). Recognition is missing in some browsers; text chat still works there. ----
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis;
+  let voiceOn = false, listener = null, turn = 0;
+  const status = el('p', { className: 'gd-chat__status' });
+  status.setAttribute('role', 'status');
+
+  const spoken = (text) => text.replace(/PKR ([\d,]+)/g, '$1 rupees').replace(/24\/7/g, '24 7')
+    .replace(/(\d)\s*to\s*(\d+)\+/g, '$1 to $2 or more').replace(/•\s*/g, '');
+
+  const setVoice = (on, message = '') => {
+    voiceOn = on;
+    turn++;
+    listener?.abort();
+    listener = null;
+    synth?.cancel();
+    mic.setAttribute('aria-pressed', String(on));
+    mic.textContent = on ? 'Stop voice' : 'Talk to Zoya';
+    status.textContent = message;
+  };
+
+  const listen = () => {
+    if (!voiceOn) return;
+    const rec = new Recognition();
+    const mine = ++turn;
+    let heard = '', failed = '';
+    rec.lang = 'en-IN';
+    rec.onresult = (e) => { heard = e.results[0][0].transcript.trim(); };
+    rec.onerror = (e) => { failed = e.error; };
+    rec.onend = () => {
+      if (mine !== turn) return;
+      if (heard) return ask(heard);
+      setVoice(false, failed === 'not-allowed' || failed === 'service-not-allowed'
+        ? 'Microphone access is blocked. Allow it in your browser, or type your question.'
+        : 'I did not catch that. Tap “Talk to Zoya” to try again.');
+    };
+    listener = rec;
+    status.textContent = 'Listening…';
+    rec.start();
+  };
+
+  // Speaks line by line (long utterances can stall in Chrome), then hands the turn back to the visitor.
+  const speak = (text) => {
+    if (!voiceOn) return;
+    if (!synth) return listen();
+    const mine = ++turn;
+    synth.cancel();
+    status.textContent = 'Zoya is speaking…';
+    const voices = synth.getVoices().filter((v) => v.lang.startsWith('en'));
+    const voice = voices.find((v) => /female|zira|samantha|heera|neerja/i.test(v.name)) || voices[0];
+    const lines = spoken(text).split('\n').filter(Boolean);
+    lines.forEach((line, i) => {
+      const u = new SpeechSynthesisUtterance(line);
+      u.lang = voice?.lang || 'en-US';
+      if (voice) u.voice = voice;
+      if (i === lines.length - 1) u.onend = u.onerror = () => { if (mine === turn) listen(); };
+      synth.speak(u);
+    });
+  };
+
   const say = (text, who, link) => {
     const msg = el('div', { className: 'gd-chat__msg gd-chat__msg--' + who, textContent: text });
     if (link) msg.append(el('br'), link);
     log.append(msg);
     log.scrollTop = log.scrollHeight;
+    if (who === 'bot') speak(text);
   };
   const whatsapp = (question) => el('a', {
     href: WHATSAPP + '?text=' + encodeURIComponent('Hi Glided Desk, ' + question),
@@ -63,6 +124,9 @@
   });
 
   const ask = (question) => {
+    turn++;
+    listener?.abort();
+    synth?.cancel();
     say(question, 'user');
     const topic = match(question);
     if (!topic) return say('I do not have an answer for that. Our team can help you on WhatsApp.', 'bot', whatsapp(question));
@@ -85,21 +149,35 @@
     ask(question);
   });
 
+  const mic = el('button', { type: 'button', className: 'gd-chat__mic', textContent: 'Talk to Zoya' });
+  mic.setAttribute('aria-pressed', 'false');
+  mic.addEventListener('click', () => {
+    if (voiceOn) return setVoice(false);
+    setVoice(true);
+    speak('Hi, I am Zoya. What would you like to know about Glided Desk?');
+  });
+  const voiceBar = el('div', { className: 'gd-chat__voice' }, mic, status);
+  if (!Recognition) {
+    mic.hidden = true;
+    status.textContent = 'Voice is not supported in this browser. Please type your question.';
+  }
+
   const panel = el('section', { className: 'gd-chat', id: 'gdChat', hidden: true },
     el('header', { className: 'gd-chat__head' },
-      el('div', {}, el('strong', { textContent: 'Glided Desk support' }), el('span', { textContent: 'Automated answers' })), close),
-    log, chips, form);
+      el('div', {}, el('strong', { textContent: 'Zoya' }), el('span', { textContent: 'Glided Desk automated assistant' })), close),
+    log, voiceBar, chips, form);
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Glided Desk support chat');
+  panel.setAttribute('aria-label', 'Zoya, Glided Desk assistant');
 
-  const launch = el('button', { type: 'button', className: 'gd-chat-launch', textContent: 'Chat with us' });
+  const launch = el('button', { type: 'button', className: 'gd-chat-launch', textContent: 'Talk to Zoya' });
   launch.setAttribute('aria-controls', 'gdChat');
   launch.setAttribute('aria-expanded', 'false');
 
   const toggle = (open) => {
     panel.hidden = !open;
     launch.setAttribute('aria-expanded', String(open));
-    if (open && !log.childElementCount) say('Hello! Ask me about plans, meeting rooms, amenities, location or tours.', 'bot');
+    if (open && !log.childElementCount) say('Hi, I am Zoya. Ask me about plans, meeting rooms, amenities, location or tours.', 'bot');
+    if (!open) setVoice(false);
     (open ? input : launch).focus();
   };
   launch.addEventListener('click', () => toggle(panel.hidden));

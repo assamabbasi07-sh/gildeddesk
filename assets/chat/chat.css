@@ -17,3 +17,8 @@
 .gd-chat__form button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--c-gold,#8C661F);color:#fff;font:600 14px var(--font-sans,system-ui);cursor:pointer}
 .gd-chat-launch:focus-visible,.gd-chat button:focus-visible,.gd-chat input:focus-visible,.gd-chat a:focus-visible{outline:3px solid #a87d2a;outline-offset:2px}
 @media (max-width:1023px){.gd-chat-launch{right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}.gd-chat{right:16px;bottom:calc(136px + env(safe-area-inset-bottom,0px));height:min(552px,calc(100dvh - 216px))}}
+.gd-chat__voice{display:flex;align-items:center;gap:8px;padding:8px 16px;border-top:1px solid #e4ddcd}
+.gd-chat__mic{flex-shrink:0;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--c-bronze,#3d2d0f);color:#fff;font:600 14px var(--font-sans,system-ui);cursor:pointer}
+.gd-chat__mic[hidden]{display:none}
+.gd-chat__mic[aria-pressed="true"]{background:#9c2f1f}
+.gd-chat__status{margin:0;font-size:12px;color:#5c5446}

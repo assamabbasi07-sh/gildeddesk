@@ -1793,6 +1793,7 @@
   </style>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="assets/chat/chat.css" />
+  <link rel="stylesheet" href="assets/spaces/floor.css" />
 </head>
 <body>
 
@@ -2617,6 +2618,22 @@
     </section>
 
     <!-- ================= FILTERABLE BENTO GALLERY ================= -->
+    <section class="section" id="floor">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Find your spot on the floor</h2>
+          </div>
+          <p>Drag to turn the room, or pick a space. An illustration, not the actual floor plan.</p>
+        </div>
+        <div class="floor" data-floor>
+          <div class="floor__stage" aria-hidden="true"></div>
+          <div class="floor__picks" role="group" aria-label="Choose a space"></div>
+          <p class="floor__info" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-head reveal">
@@ -3292,5 +3309,6 @@
     }
   </script>
   <script src="assets/chat/chat.js" defer></script>
+  <script type="module" src="assets/spaces/floor.js"></script>
 </body>
 </html>
