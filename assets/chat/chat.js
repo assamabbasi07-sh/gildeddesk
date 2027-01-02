@@ -1,4 +1,4 @@
-// Zoya, text and voice support: answers only from information published on this site, otherwise hands off to WhatsApp.
+// Zoya, text and voice support. Answers come from /api/chat (RAG over this site); keyword matching is the offline fallback.
 (() => {
   const WHATSAPP = 'https://wa.me/923250001276';
 
@@ -123,11 +123,35 @@
     target: '_blank', rel: 'noopener', textContent: 'Continue on WhatsApp →'
   });
 
-  const ask = (question) => {
+  const history = [];
+  let latest = 0;
+  const remote = async (question) => {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, history }),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) throw new Error('chat ' + res.status);
+    return (await res.json()).answer;
+  };
+
+  const ask = async (question) => {
     turn++;
     listener?.abort();
     synth?.cancel();
     say(question, 'user');
+    const mine = ++latest;
+    status.textContent = 'Thinking…';
+    let answer = '';
+    try { answer = await remote(question); } catch { /* API unavailable: use the keyword answers below */ }
+    if (mine !== latest) return; // a newer question replaced this one
+    status.textContent = '';
+    if (answer) {
+      history.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
+      history.splice(0, history.length - 6);
+      return say(answer, 'bot', whatsapp(question));
+    }
     const topic = match(question);
     if (!topic) return say('I do not have an answer for that. Our team can help you on WhatsApp.', 'bot', whatsapp(question));
     const link = topic.link ? el('a', { href: topic.link.href, textContent: topic.link.text + ' →' }) : whatsapp(question);
